@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Health - Prontuário e Atendimento</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='administrador.js') }}"></script>
+    
+    <style>
+        /* CSS embutido para unificar os menus e o fundo idêntico ao seu Dashboard */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            background: url("{{ url_for('static', filename='img/SaudeHealth.png') }}") no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* O SEU MENU LATERAL FIXO PADRONIZADO */
+        .sidebar {
+            width: 280px;
+            background-color: #0d518c;
+            color: white;
+            padding: 25px 0 25px 20px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            position: relative; 
+            left: 0 !important;
+        }
+
+        .sidebar h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            color: white;
+        }
+
+        .sidebar .sub-titulo {
+            font-size: 0.85rem;
+            color: #bad3eb;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .sidebar a {
+            color: #e2eef9;
+            text-decoration: none;
+            padding: 14px 15px;
+            margin-bottom: 5px;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            display: block;
+        }
+
+        .sidebar a.active {
+            background-color: #f1f5f9;
+            color: #0d518c;
+            font-weight: 600;
+        }
+
+        .sidebar a:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar .sair {
+            margin-top: auto;
+            color: #e2eef9;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            margin-right: 20px;
+            border-radius: 0;
+            cursor: pointer;
+        }
+
+        /* CONTEÚDO DA DIREITA AJUSTADO */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .welcome-header-admin {
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .welcome-header-admin h1 {
+            font-size: 1.8rem;
+            color: #0d518c;
+            margin: 0 0 5px 0;
+        }
+
+        .welcome-header-admin p {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Força o formulário original a se alinhar de forma limpa */
+        .card-form {
+            background: white !important;
+            width: 100% !important;
+            max-width: 700px !important;
+            padding: 35px !important;
+            border-radius: 20px !important;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+            border-top: 5px solid #0d518c !important;
+            box-sizing: border-box;
+        }
+
+        .flash-message-container {
+            width: 100%;
+            max-width: 700px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <nav class="sidebar" id="sidebar">
+            <h2>Safe Health</h2>
+            <div class="sub-titulo">Sistema Integrado de Saúde</div>
+            
+            <a href="/dashboard">Painel Geral</a>
+            <a href="/admin" class="active">Atendimento ao Paciente</a> 
+            <a href="/relatorios">Relatórios</a> 
+            <a href="/usuarios">Equipe Médica</a>
+            <a href="/logs">Histórico de Registros</a>
+            
+            <a onclick="logout()" class="sair">Sair</a>
+        </nav>
+
+        <main class="main-content">
+            
+            <div class="flash-message-container">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                         {% for category, message in messages %}
+                             <div id="mensagem-alerta" class="flash-message" style="background-color: {{ '#2ecc71' if category == 'success' else '#e74c3c' }}; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; transition: opacity 0.5s;">
+                                {{ message }}
+                             </div>
+                        {% endfor %}
+                     {% endif %}
+                {% endwith %}
+            </div>
+
+            <div class="welcome-header-admin">
+                <h1>Registro de Atendimento</h1>
+                <p>Módulo Clínico - Safe Health</p>
+            </div>
+
+            <div class="card-form">
+                <form action="/cadastrar_paciente" method="POST">
+                    <label>Nome do Paciente:</label>
+                    <input type="text" name="nome" placeholder="Ex: João da Silva" required>
+
+                    <label>CPF:</label>
+                    <input type="text" name="cpf" placeholder="000.000.000-00" required>
+
+                    <label>Diagnóstico / Evolução Clínica:</label>
+                    <textarea name="diagnostico" placeholder="Descreva os detalhes do atendimento do paciente..."></textarea>
+                    
+                    <div class="consent-box">
+                        <div class="autorizacao-box" style="margin-bottom: 20px;">
+                    <label style="font-weight: 600; display: block; margin-bottom: 8px;">O paciente assinou a autorização padrão de atendimento?</label>
+                    
+                    <select name="consentimento_select" id="autorizacao_registro_select" onchange="verificarAutorizacao()" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: 'Inter', sans-serif;" required>
+                        <option value="Sim">Sim, termo de atendimento assinado</option>
+                        <option value="Não">Não assinado / Situação atípica</option>
+                    </select>
+                </div>
+
+                <div id="campo_diretriz_atendimento" style="display: none; margin-bottom: 20px; background-color: #f8fafc; padding: 15px; border-radius: 10px; border-left: 4px solid #e2e8f0;">
+                    <label style="font-weight: 600; display: block; margin-bottom: 8px; color: #0d518c;">Selecione a Diretriz Clínica (Justificativa):</label>
+                    
+                    <select name="base_legal" id="diretriz_atendimento_select" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: 'Inter', sans-serif;">
+                        <option value="Tutela da Saúde">Procedimento Clínico Padrão / Tutela da Saúde</option>
+                        <option value="Proteção da Vida">Atendimento de Risco / Proteção da Vida</option>
+                        <option value="Obrigação Legal">Cumprimento de Protocolo Obrigatório (CFM/MS)</option>
+                    </select>
+                    <small style="color: #64748b; display: block; margin-top: 5px;">Na ausência da assinatura padrão, informe o protocolo clínico que justifica o atendimento.</small>
+                </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Gravar Prontuário</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='administrador.js') }}"></script>
+    
+</body>
+</html>

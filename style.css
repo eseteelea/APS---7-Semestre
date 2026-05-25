@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f1f5f9;
+    background: url("./img/SaudeHealth.png") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Menu Lateral */
+.btn-menu {
+    margin: 20px;
+    padding: 10px 15px;
+    font-size: 24px;
+    background: #0d518c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px; 
+    width: 280px;
+    height: 100%;
+    background: #0d518c;
+    color: white;
+    padding: 25px;
+    transition: left 0.4s ease;
+    z-index: 1000;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.close-btn {
+    float: right;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.sidebar h2 {
+    margin-bottom: 25px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.sidebar a, .menu-item {
+    display: block;
+    color: #e2eef9;
+    text-decoration: none;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.sidebar a:hover, .menu-item:hover {
+    color: #ffffff;
+}
+
+/* Submenu */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    padding-left: 15px;
+    background-color: rgba(255,255,255,0.05);
+    transition: max-height 0.4s ease;
+}
+
+.submenu.active {
+    max-height: 300px;
+}
+
+/* Conteúdo Principal */
+.main-content {
+    margin-left: 0;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card-form {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 600px;
+    border-top: 6px solid #0d518c;
+}
+
+.card-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.card-form input[type="text"], 
+.card-form textarea, 
+.card-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.card-form input:focus {
+    border-color: #0d518c;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 81, 140, 0.1);
+}
+
+/* Botão de Ação */
+.btn-submit {
+    width: 100%;
+    background: #0d518c;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background: #093b68;
+}
+.main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .welcome-header-admin {
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .welcome-header-admin h1 {
+            font-size: 1.8rem;
+            color: #0d518c;
+            margin: 0 0 5px 0;
+        }
+
+        .welcome-header-admin p {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.95rem;
+        }

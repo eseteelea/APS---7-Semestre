@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Health - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <script src="{{ url_for('static', filename='login.js') }}"></script>
+  
+</head>
+<body>
+    <div class="login-container">
+        <h1>Safe Health</h1>
+        <p>Acesse sua conta para gerenciar as operações do sistema.</p>
+
+        <div class="info-acesso">
+            Acesso restrito aos colaboradores da unidade.
+        </div>
+
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <label for="usuario">Usuário</label>
+                <input type="text" id="usuario" name="usuario" placeholder="Insira seu identificador" required>
+            </div>
+
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Insira sua senha" required>
+            </div>
+
+            <div class="remember-group">
+                <label>
+                <input type="checkbox" id="lembrarSenha"> Manter sessão ativa
+                </label>
+            </div>
+
+            <button type="submit" class="btn-login">Entrar</button>
+        </form>
+
+        <div class="links">
+            <a href="/esqueci">Esqueci minha senha</a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

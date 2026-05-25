@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif; /* Padronizado com o sistema */
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #0d518c, #1f7a8c); /* Ajustado para o azul oficial do Safe Health */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* Garante um respiro nas bordas do celular */
+}
+
+.container {
+    background: white;
+    width: 100%; /* Permite encolher no celular */
+    max-width: 400px; /* Trava o tamanho máximo no PC */
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1 {
+    color: #0d518c; /* Azul oficial */
+    margin-bottom: 10px;
+}
+
+p {
+    color: #64748b; /* Cinza suave padronizado com o painel */
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #0d518c;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: #0d518c; /* Azul oficial */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: #093b68; /* Hover mais escuro do azul oficial */
+}
+
+.voltar {
+    display: inline-block;
+    margin-top: 18px;
+    color: #0d518c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.voltar:hover {
+    color: #093b68;
+    text-decoration: underline;
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Health - Relatórios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .report-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .report-table th { text-align: left; padding: 15px; color: #475569; border-bottom: 2px solid #e2e8f0; }
+        .report-table td { padding: 15px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+        .status-badge { background-color: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+
+        /* Menu Lateral */
+        .btn-menu {
+            margin: 20px;
+            padding: 10px 15px;
+            font-size: 24px;
+            background: #0d518c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px; 
+            width: 280px;
+            height: 100%;
+            background: #0d518c;
+            color: white;
+            padding: 25px;
+            transition: left 0.4s ease;
+            z-index: 1000;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 25px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .sidebar a, .menu-item {
+            display: block;
+            color: #e2eef9;
+            text-decoration: none;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover, .menu-item:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <h2>Safe Health</h2>
+            <div class="sub-titulo">Painel Administrativo</div>
+            
+            <a href="/dashboard">Painel Geral</a>
+            <a href="/admin">Gestão de Pacientes</a> 
+            <a href="/relatorios" class="active">Relatórios Operacionais</a> 
+            <a href="/usuarios">Gestão de Equipe</a>
+            <a href="/logs">Registros de Atividades</a>
+            
+            <a href="/" class="sair">Sair</a>
+        </nav>
+
+        <main class="main-content">
+            <div class="container">
+                <h1>Relatórios Operacionais</h1>
+                <p>Acompanhe os indicadores de produtividade e movimentação do sistema.</p>
+                
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Categoria de Registro</th>
+                            <th>Status de Processamento</th>
+                            <th>Data de Emissão</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#REL-2026-001</td>
+                            <td>Atendimento Clínico Mensal</td>
+                            <td><span class="status-badge">Concluído</span></td>
+                            <td>24/05/2026</td>
+                        </tr>
+                        <tr>
+                            <td>#REL-2026-002</td>
+                            <td>Fluxo de Triagem</td>
+                            <td><span class="status-badge">Concluído</span></td>
+                            <td>24/05/2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

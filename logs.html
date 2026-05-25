@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Health - Registro de Atividades</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Ajustes específicos para a tabela de registros */
+        .log-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .log-table th { text-align: left; padding: 15px; color: #475569; border-bottom: 2px solid #e2e8f0; font-weight: 600; }
+        .log-table td { padding: 15px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+        .badge { background-color: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+
+        /* Menu Lateral */
+        .btn-menu {
+            margin: 20px;
+            padding: 10px 15px;
+            font-size: 24px;
+            background: #0d518c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px; 
+            width: 280px;
+            height: 100%;
+            background: #0d518c;
+            color: white;
+            padding: 25px;
+            transition: left 0.4s ease;
+            z-index: 1000;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 25px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .sidebar a, .menu-item {
+            display: block;
+            color: #e2eef9;
+            text-decoration: none;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover, .menu-item:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <h2>Safe Health</h2>
+            <div class="sub-titulo">Painel Administrativo</div>
+            
+            <a href="/dashboard">Painel Geral</a>
+            <a href="/admin">Gestão de Pacientes</a> 
+            <a href="/relatorios">Relatórios</a> 
+            <a href="/usuarios">Gestão de Equipe</a>
+            <a href="/logs" class="active">Registro de Atividades</a>
+            
+            <a href="/" class="sair">Sair</a>
+        </nav>
+
+        <main class="main-content">
+            <div class="container">
+                <h1>Registro de Atividades</h1>
+                <p>Histórico de movimentações e operações realizadas no sistema.</p>
+                
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>Usuário</th>
+                            <th>Operação</th>
+                            <th>Descrição</th>
+                            <th>Data/Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if logs %}
+                            {% for log in logs %}
+                            <tr>
+                                <td style="font-weight: 500;">{{ log.usuario }}</td>
+                                <td><span class="badge">{{ log.acao }}</span></td>
+                                <td style="color: #64748b;">{{ log.descricao }}</td>
+                                <td style="font-size: 0.9rem; color: #475569;">{{ log.data_hora }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: #94a3b8; padding: 20px;">Nenhuma atividade recente registrada.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
